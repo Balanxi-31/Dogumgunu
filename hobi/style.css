@@ -1,0 +1,213 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #4CAF50;
+}
+
+h1 {
+    font-weight: 700;
+}
+
+.form-section {
+    background-color: #3b3b3b;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e0f0e0;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #333;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc00;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.list-section {
+    display: flex;
+    gap: 30px;
+}
+
+.list-container {
+    flex: 1;
+    background-color: #ff393900;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.post-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.post-list li {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(255, 1, 1, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post-info {
+    flex-grow: 1;
+}
+
+.post-info p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.post-info strong {
+    color: #2e8b57;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: #ffffff00;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+body {
+    font-family: 'Nunito', sans-serif;
+    /* Eski arka planı kaldırıp yeni resmi ekliyoruz */
+    background: url('background-image.jpg') no-repeat center center fixed; /* Kendi resminizin adını ve yolunu doğru girin */
+    background-size: cover; /* Resmi tüm arka plana yayar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333; /* Metin rengini uygun tutun */
+    
+    /* Arka planı hafifçe koyulaştırmak ve metin okunabilirliğini artırmak için overlay ekleyebiliriz */
+    position: relative; /* Overlay için gerekli */
+    z-index: 1; /* Overlay'in altında kalması için */
+}
+
+/* Arka plan resminin üzerine yarı saydam bir katman (overlay) ekleyelim */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Siyah renk ve %40 opaklık */
+    z-index: -1; /* İçeriğin arkasında kalması için */
+}
+
+
+.container {
+    /* Container'ın arka plan rengini daha şeffaf yapalım, böylece arka plan resmi görünür olur */
+    background-color: rgba(255, 255, 255, 0.2); /* Beyaz renk ve %85 opaklık */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* Gölgeyi biraz daha belirginleştirebiliriz */
+    max-width: 960px;
+    width: 90%; /* Daha iyi mobil uyumluluk için */
+    backdrop-filter: blur(5px); /* Formun arkasındaki görüntüyü hafifçe bulanıklaştırır */
+    -webkit-backdrop-filter: blur(5px); /* Safari desteği */
+}
+
+/* Diğer CSS kodları aynı kalabilir */
+
+h1 {
+    font-weight: 700;
+    color: #2e8b57; /* Başlık rengini ön plana çıkaralım */
+}
+/* ... diğer tüm stil kodları ... */
+.form-section {
+    /* Buradaki arka plan rengini şeffaf yapıyoruz */
+    background-color: transparent; /* Tamamen şeffaf yapar */
+    /* Veya hafif bir şeffaflık isterseniz: background-color: rgba(255, 255, 255, 0.1); */
+
+    padding: 25px;
+    border-radius: 10px;
+    border: none; /* Kenarlık da gerekmiyorsa kaldırabiliriz */
+    margin-bottom: 30px;
+    box-shadow: none; /* Gölge de kaldırılsın */
+}
+
+.form-section h2 {
+    color: #ffffff; /* Başlık metin rengini beyaza çeviriyoruz */
+    text-align: center; /* Başlığı ortaya alalım */
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 2em; /* Başlığı biraz daha büyük yapabiliriz */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Okunurluğu artırmak için gölge ekleyebiliriz */
+}
+
+/* Form gruplarındaki etiketlerin (label) rengini de ayarlayalım */
+.form-group label {
+    color: #ffffff; /* Etiket metinlerini de beyaza çevir */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4); /* Etiketlere de gölge ekleyelim */
+}
+
+/* Input ve select kutularının kendisi de şeffaf değil. Onları da hafif şeffaf yapabiliriz. */
+input[type="text"], select {
+    background-color: rgba(255, 255, 255, 0.9); /* Input kutularını %90 opak beyaz yapar */
+    color: #333; /* İçindeki metin rengini ayarla */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Kenarlığı hafif şeffaf yap */
+}

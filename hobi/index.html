@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hobi ve Beceri Takas Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Hobi ve Beceri Takası</h1>
+            <p>Sahip olduğun beceriyi paylaş, yeni bir beceri öğren!</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Yeni Bir Takas İlanı Oluştur</h2>
+            <form id="exchange-form">
+                <div class="form-group">
+                    <label for="post-type">İlan Tipi:</label>
+                    <select id="post-type" required>
+                        <option value="offer">Beceri Teklif Et (Öğret)</option>
+                        <option value="request">Beceri Talep Et (Öğren)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name">Adınız:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="skill">Beceri/Hobi:</label>
+                    <input type="text" id="skill" placeholder="Örn: Gitar dersi, fotoğraf düzenleme, yemek kursu" required>
+                </div>
+                <button type="submit">İlanı Paylaş</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-container">
+                <h2>Öne Çıkan Teklifler</h2>
+                <ul id="offers-list" class="post-list">
+                    </ul>
+            </div>
+            <div class="list-container">
+                <h2>Öne Çıkan Talepler</h2>
+                <ul id="requests-list" class="post-list">
+                    </ul>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

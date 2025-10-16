@@ -1,0 +1,141 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* min-height: 100vh; Mobil tarayıcılarda sorun yaşamamak için bu ayarı değiştirebiliriz. */
+    min-height: 100dvh; /* dvh (Dynamic Viewport Height) mobil için daha iyidir */
+    margin: 0;
+    padding: 20px 10px; /* Kenarlara boşluk ekledik */
+    background-color: #f7f0e6;
+    color: #333;
+    text-align: center; 
+    box-sizing: border-box; /* Padding'in genişliği etkilememesi için */
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Ana Başlık */
+.main-title {
+    color: #e91e63;
+    margin-bottom: 30px; /* Biraz küçülttük */
+    font-size: 2em;
+    border-bottom: 3px solid #f48fb1;
+    padding-bottom: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* Mektup Kısmı */
+.letter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+    padding: 30px; 
+    border: 2px dashed #f48fb1;
+    border-radius: 10px;
+    background-color: #fff8f0;
+}
+
+.letter-icon {
+    width: 150px; /* Büyük ekranlar için boyut */
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.click-text {
+    font-size: 1.5em; /* Büyük ekranlar için boyut */
+    color: #6a1b9a;
+    font-weight: bold;
+}
+
+/* Sürpriz İçerik Kısmı */
+.gift-content {
+    /* Pozisyon ayarları mobil görünümü bozmaması için korundu */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(0.9);
+}
+
+.cake-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.surprise-message {
+    color: #ff5722;
+    font-size: 2.5em; /* Büyük ekranlar için boyut */
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center; 
+}
+
+
+/* ==================================== */
+/* 2. MOBİL CİHAZLAR İÇİN OPTİMİZASYON */
+/* (Ekran genişliği 600px ve altı) */
+/* ==================================== */
+@media (max-width: 600px) {
+    
+    .container {
+        padding: 20px 15px; /* İç boşluğu küçülttük */
+        margin-top: 10vh; /* Mobil cihazlarda daha yukarıda başlasın */
+    }
+
+    .main-title {
+        font-size: 1.5em; /* Ana başlık metnini küçülttük */
+    }
+
+    /* Mektup Kısmı (Mobil) */
+    .letter-icon {
+        width: 100px; /* Mektup ikonu boyutunu küçülttük */
+        height: 100px;
+    }
+    
+    .click-text {
+        font-size: 1.2em; /* Mektup altı metni küçülttük */
+    }
+
+    /* Sürpriz İçerik Kısmı (Mobil) */
+    .surprise-message {
+        font-size: 1.8em; /* Kutlama metnini küçülttük */
+        /* Telefon ekranını aşmasını engellemek için */
+        word-wrap: break-word; 
+    }
+}
+
+
+/* ==================================== */
+/* 3. ETKİLEŞİM KODLARI (DEĞİŞMEDİ) */
+/* ==================================== */
+.hidden-checkbox {
+    display: none;
+}
+
+#gift-toggle:checked ~ .letter-container {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#gift-toggle:checked ~ .gift-content {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1);
+}
